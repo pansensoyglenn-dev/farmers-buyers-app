@@ -17,7 +17,7 @@ main{max-width:640px;margin:auto;padding:16px}
 nav{display:flex;gap:8px;margin-bottom:14px}
 button,.btn{font:inherit;font-weight:600;border:2px solid #1f5c36;border-radius:10px;padding:10px 14px;background:#fff;color:#1f5c36;text-decoration:none;cursor:pointer}
 nav button{flex:1}nav button[aria-pressed=true],.primary{background:#1f5c36;color:#fff}
-input,textarea{font:inherit;width:100%;padding:11px;border:1px solid #a9b3a5;border-radius:10px;background:#fff;color:inherit}
+input,textarea,select{font:inherit;width:100%;padding:11px;border:1px solid #a9b3a5;border-radius:10px;background:#fff;color:inherit}
 label{display:block;font-weight:600;margin:12px 0 4px}
 .check{display:flex;gap:10px;font-weight:400}.check input{width:22px;height:22px;flex:none}
 article{background:#fff;border-radius:14px;padding:14px;margin-top:12px;box-shadow:0 1px 4px #0001}
@@ -38,7 +38,8 @@ footer{font-size:.85rem;color:#4d5a4f;padding:20px 16px;text-align:center}
 </nav>
 
 <section id="find">
-  <input id="search" type="search" placeholder="Search product or place, e.g. rice" aria-label="Search">
+  <select id="pick" aria-label="Choose a product"></select>
+  <input id="search" type="search" style="margin-top:8px" placeholder="Search by place or name" aria-label="Search">
   <p id="status" role="status">Loading…</p>
   <div id="list"></div>
 </section>
@@ -46,7 +47,8 @@ footer{font-size:.85rem;color:#4d5a4f;padding:20px 16px;text-align:center}
 <section id="sell" hidden>
   <form id="form">
     <input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-    <label for="product">Product name *</label><input id="product" required minlength="2" maxlength="80">
+    <label for="choice">Product *</label><select id="choice" required></select>
+    <div id="otherBox" hidden><label for="product">Type the product name *</label><input id="product" minlength="2" maxlength="80"></div>
     <label for="price">Price (optional)</label><input id="price" maxlength="40" placeholder="₱50 per kilo">
     <label for="farmer">Your name or farm name *</label><input id="farmer" required minlength="2" maxlength="80">
     <label for="address">Address *</label><input id="address" required minlength="5" maxlength="160" placeholder="Barangay, town, province">
@@ -65,6 +67,34 @@ const $ = id => document.getElementById(id);
 const API = "/api/listings";
 let items = [];
 
+// Edit this list to add or remove products.
+const PRODUCTS = {
+  "Grains": ["Rice (palay)", "Milled rice", "Glutinous rice", "Corn", "Sorghum"],
+  "Beans and nuts": ["Mung beans (monggo)", "String beans", "Winged beans (sigarilyas)", "Hyacinth beans (bataw)", "Lima beans (patani)", "Peanuts", "Soybeans"],
+  "Vegetables": ["Tomato", "Lettuce", "Cabbage", "Pechay", "Water spinach (kangkong)", "Eggplant", "Okra", "Bitter gourd (ampalaya)", "Bottle gourd (upo)", "Sponge gourd (patola)", "Squash", "Chayote (sayote)", "Cucumber", "Radish", "Carrot", "Bell pepper", "Malunggay", "Jute leaves (saluyot)"],
+  "Root crops": ["Potato", "Cassava", "Sweet potato (camote)", "Taro (gabi)", "Purple yam (ube)"],
+  "Spices": ["Onion", "Garlic", "Ginger", "Turmeric", "Chili", "Lemongrass"],
+  "Fruits": ["Banana", "Mango", "Lanzones", "Durian", "Rambutan", "Mangosteen", "Marang", "Jackfruit", "Pineapple", "Papaya", "Calamansi", "Pomelo", "Guava", "Avocado", "Watermelon", "Melon"],
+  "Plantation crops": ["Coconut", "Copra", "Rubber", "Oil palm", "Cacao", "Coffee", "Sugarcane", "Abaca"],
+  "Livestock and poultry": ["Chicken", "Duck", "Eggs", "Pig", "Goat", "Cattle", "Carabao"],
+  "Fish and others": ["Tilapia", "Milkfish (bangus)", "Other fish", "Honey"]
+};
+const KNOWN = Object.values(PRODUCTS).flat();
+
+function fill(select, first, extra) {
+  const chosen = select.value;
+  select.replaceChildren(new Option(first, ""));
+  const groups = {...PRODUCTS};
+  if (extra.length) groups["Also listed"] = extra;
+  for (const [label, names] of Object.entries(groups)) {
+    const g = document.createElement("optgroup");
+    g.label = label;
+    g.append(...names.map(n => new Option(n, n)));
+    select.append(g);
+  }
+  select.value = chosen;
+}
+
 function el(tag, text, cls) {
   const e = document.createElement(tag);
   e.textContent = text;
@@ -75,7 +105,8 @@ function link(label, href) { const a = el("a", label, "btn"); a.href = href; ret
 
 function render() {
   const q = $("search").value.trim().toLowerCase();
-  const shown = items.filter(i => [i.product, i.address, i.farmer, i.details].join(" ").toLowerCase().includes(q));
+  const pick = $("pick").value;
+  const shown = items.filter(i => (!pick || i.product === pick) && [i.product, i.address, i.farmer, i.details].join(" ").toLowerCase().includes(q));
   $("list").replaceChildren(...shown.map(i => {
     const card = el("article", "");
     card.append(el("h2", i.product));
@@ -91,7 +122,7 @@ function render() {
     card.append(row);
     return card;
   }));
-  $("status").textContent = shown.length ? "" : (items.length ? "No match. Try another word." : "No listings yet. Be the first to sell.");
+  $("status").textContent = shown.length ? "" : (items.length ? "No match. Try another product or word." : "No listings yet. Be the first to sell.");
 }
 
 async function load() {
@@ -99,6 +130,7 @@ async function load() {
     const r = await fetch(API);
     if (!r.ok) throw new Error(r.status);
     items = await r.json();
+    fill($("pick"), "All products", [...new Set(items.map(i => i.product).filter(p => !KNOWN.includes(p)))].sort());
     render();
   } catch (e) {
     $("status").textContent = "Could not load listings. Check your internet and reload.";
@@ -109,13 +141,16 @@ $("form").addEventListener("submit", async ev => {
   ev.preventDefault();
   const out = $("formStatus");
   const body = {consent: $("consent").checked, website: $("website").value};
-  for (const k of ["product", "price", "farmer", "address", "phone", "email", "details"]) body[k] = $(k).value.trim() || null;
+  body.product = ($("choice").value === "other" ? $("product").value.trim() : $("choice").value) || null;
+  for (const k of ["price", "farmer", "address", "phone", "email", "details"]) body[k] = $(k).value.trim() || null;
+  if (body.product === null) { out.textContent = "Please type the product name."; return; }
   $("send").disabled = true;
   out.textContent = "Sending…";
   try {
     const r = await fetch(API, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
     if (!r.ok) throw new Error(r.status);
     $("form").reset();
+    other();
     out.textContent = "Thank you! Your listing will appear after it is reviewed.";
   } catch (e) {
     out.textContent = "Not sent. Check your entries and internet, then try again.";
@@ -130,6 +165,16 @@ function tab(sell) {
 $("tabFind").onclick = () => tab(false);
 $("tabSell").onclick = () => tab(true);
 $("search").oninput = render;
+$("pick").onchange = render;
+function other() {
+  const on = $("choice").value === "other";
+  $("otherBox").hidden = !on;
+  $("product").required = on;
+}
+fill($("pick"), "All products", []);
+fill($("choice"), "Choose a product", []);
+$("choice").append(new Option("Other (type it)", "other"));
+$("choice").onchange = other;
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 load();
 </script>
