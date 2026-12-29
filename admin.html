@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ani Market admin</title>
+<style>body{margin:auto;max-width:640px;padding:16px;font:16px/1.5 system-ui,sans-serif;background:#f4f1e8;color:#1d2a1f}
+input,button{font:inherit;padding:10px;border-radius:10px;border:2px solid #1f5c36}input{width:100%;box-sizing:border-box;margin-bottom:8px}
+button{background:#fff;color:#1f5c36;font-weight:600;margin:8px 8px 0 0}article{background:#fff;border-radius:14px;padding:14px;margin-top:12px;white-space:pre-line;overflow-wrap:anywhere}</style>
+</head>
+<body>
+<h1>Review listings</h1>
+<form id="login"><input id="key" type="password" placeholder="Admin password" autocomplete="current-password" required><button>Show listings</button></form>
+<p id="status" role="status"></p>
+<div id="list"></div>
+<script>
+const $ = id => document.getElementById(id);
+async function send(action, id) {
+  $("status").textContent = "Working…";
+  const r = await fetch("/api/admin", {method: "POST", body: JSON.stringify({key: $("key").value, action, id})}).catch(() => null);
+  if (!r || !r.ok) { $("status").textContent = r && r.status === 401 ? "Wrong password." : "Something went wrong."; return; }
+  const rows = await r.json();
+  $("status").textContent = rows.filter(x => !x.approved).length + " waiting, " + rows.length + " in total";
+  $("list").replaceChildren(...rows.map(x => {
+    const card = document.createElement("article");
+    card.textContent = [(x.approved ? "✅ LIVE: " : "⏳ WAITING: ") + x.product, x.price, x.farmer, x.address, x.phone, x.email, x.details, ""].filter(v => v !== null).join("\n");
+    for (const [label, act] of [x.approved ? ["Hide", "hide"] : ["Approve", "approve"], ["Delete", "delete"]]) {
+      const b = document.createElement("button");
+      b.textContent = label;
+      b.onclick = () => { if (act !== "delete" || confirm("Delete this listing for good?")) send(act, x.id); };
+      card.append(b);
+    }
+    return card;
+  }));
+}
+$("login").onsubmit = e => { e.preventDefault(); send(); };
+</script>
+</body>
+</html>
