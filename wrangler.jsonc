@@ -1,0 +1,9 @@
+{
+  "name": "ani-market",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "ani-market", "database_id": "bced8f9d-d696-4d43-b804-7209246b5b78" }
+  ]
+}
