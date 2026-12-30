@@ -1,6 +1,6 @@
 // Ani Market API. Static files are served by Cloudflare; only /api/* reaches this code.
-const FIELDS = { product: [2, 80], price: [0, 40], farmer: [2, 80], address: [5, 160], phone: [7, 20], email: [0, 120], details: [0, 300] };
-const COLS = "product, price, farmer, address, phone, email, details";
+const FIELDS = { product: [2, 80], price: [1, 40], quantity: [1, 40], farmer: [2, 80], address: [5, 160], phone: [7, 20], email: [0, 120], details: [0, 300] };
+const COLS = "product, price, quantity, farmer, address, phone, email, details";
 const reply = (data, status = 200) => Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
 
 function clean(body) {
@@ -39,7 +39,7 @@ export default {
       if (!v) return reply({ error: "check your entries" }, 400);
       const waiting = await env.DB.prepare("SELECT COUNT(*) AS n FROM listings WHERE approved = 0").first();
       if (waiting.n >= 200) return reply({ error: "too many waiting, try later" }, 429);
-      await env.DB.prepare(`INSERT INTO listings (${COLS}) VALUES (?, ?, ?, ?, ?, ?, ?)`).bind(...Object.keys(FIELDS).map(k => v[k])).run();
+      await env.DB.prepare(`INSERT INTO listings (${COLS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).bind(...Object.keys(FIELDS).map(k => v[k])).run();
       return reply({ ok: true }, 201);
     }
 
