@@ -24,7 +24,7 @@ async function send(action, id) {
   $("status").textContent = rows.filter(x => !x.approved).length + " waiting, " + rows.length + " in total";
   $("list").replaceChildren(...rows.map(x => {
     const card = document.createElement("article");
-    card.textContent = [(x.approved ? "✅ LIVE: " : "⏳ WAITING: ") + x.product, x.price, x.farmer, x.address, x.phone, x.email, x.details, ""].filter(v => v !== null).join("\n");
+    card.textContent = [(x.approved ? "✅ LIVE: " : "⏳ WAITING: ") + x.product, x.price, x.quantity, x.farmer, x.address, x.phone, x.email, x.details, ""].filter(v => v != null).join("\n");
     for (const [label, act] of [x.approved ? ["Hide", "hide"] : ["Approve", "approve"], ["Delete", "delete"]]) {
       const b = document.createElement("button");
       b.textContent = label;
