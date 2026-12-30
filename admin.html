@@ -4,37 +4,322 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Ani Market admin</title>
-<style>body{margin:auto;max-width:640px;padding:16px;font:16px/1.5 system-ui,sans-serif;background:#f4f1e8;color:#1d2a1f}
-input,button{font:inherit;padding:10px;border-radius:10px;border:2px solid #1f5c36}input{width:100%;box-sizing:border-box;margin-bottom:8px}
-button{background:#fff;color:#1f5c36;font-weight:600;margin:8px 8px 0 0}article{background:#fff;border-radius:14px;padding:14px;margin-top:12px;white-space:pre-line;overflow-wrap:anywhere}</style>
+<title>Ani Market · Admin</title>
+<style>
+  :root {
+    --green-900: #0f2e1c;
+    --green-800: #1a4d2e;
+    --green-700: #1f5c36;
+    --green-100: #e8f3ec;
+    --cream: #f7f4ec;
+    --cream-dark: #efebe0;
+    --ink: #1a241c;
+    --muted: #5a6b5e;
+    --amber: #b86e00;
+    --red: #9b2c2c;
+    --shadow: 0 2px 12px rgba(0,0,0,.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  header {
+    background: linear-gradient(145deg, var(--green-800), var(--green-900));
+    color: #fff;
+    padding: 1.2rem 1.25rem;
+    box-shadow: 0 2px 16px rgba(0,0,0,.15);
+  }
+  .header-inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  header h1 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  header p {
+    margin-top: .2rem;
+    font-size: .9rem;
+    opacity: .85;
+  }
+
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  /* Login */
+  #login {
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+    border: 1px solid #e5ebe6;
+    margin-bottom: 1.25rem;
+  }
+  #login label {
+    display: block;
+    font-weight: 600;
+    font-size: .9rem;
+    margin-bottom: .35rem;
+  }
+  input[type="password"] {
+    font: inherit;
+    width: 100%;
+    padding: .75rem .9rem;
+    border: 1.5px solid #c5d0c7;
+    border-radius: 10px;
+    background: #fff;
+    margin-bottom: .85rem;
+  }
+  input:focus {
+    outline: none;
+    border-color: var(--green-700);
+    box-shadow: 0 0 0 3px rgba(31,92,54,.15);
+  }
+
+  button {
+    font: inherit;
+    font-weight: 600;
+    border: 2px solid var(--green-700);
+    border-radius: 10px;
+    padding: .65rem 1.1rem;
+    background: #fff;
+    color: var(--green-700);
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  button:hover { background: var(--green-100); }
+  button:active { transform: scale(.98); }
+  .primary {
+    background: var(--green-700);
+    color: #fff;
+    border-color: var(--green-700);
+  }
+  .primary:hover { background: var(--green-800); }
+  .danger {
+    border-color: var(--red);
+    color: var(--red);
+  }
+  .danger:hover { background: #fdf2f2; }
+
+  #status {
+    font-weight: 600;
+    font-size: .95rem;
+    margin-bottom: 1rem;
+    color: var(--muted);
+  }
+
+  /* Cards */
+  article {
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.15rem 1.2rem;
+    margin-bottom: .9rem;
+    box-shadow: var(--shadow);
+    border: 1px solid #e5ebe6;
+    position: relative;
+  }
+  article.pending {
+    border-left: 4px solid var(--amber);
+  }
+  article.live {
+    border-left: 4px solid var(--green-700);
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    padding: .2rem .55rem;
+    border-radius: 6px;
+    margin-bottom: .5rem;
+  }
+  .badge-waiting {
+    background: #fff4e0;
+    color: var(--amber);
+  }
+  .badge-live {
+    background: var(--green-100);
+    color: var(--green-800);
+  }
+
+  .product {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: .15rem;
+  }
+  .price {
+    color: var(--amber);
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: .4rem;
+  }
+  .meta {
+    font-size: .9rem;
+    color: var(--muted);
+    margin: .15rem 0;
+  }
+  .details {
+    margin-top: .5rem;
+    font-size: .9rem;
+    color: var(--ink);
+    white-space: pre-line;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1rem;
+    padding-top: .85rem;
+    border-top: 1px solid #e5ebe6;
+  }
+
+  .empty {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--muted);
+    background: #fff;
+    border-radius: 14px;
+    border: 1px dashed #c5d0c7;
+  }
+</style>
 </head>
 <body>
-<h1>Review listings</h1>
-<form id="login"><input id="key" type="password" placeholder="Admin password" autocomplete="current-password" required><button>Show listings</button></form>
-<p id="status" role="status"></p>
-<div id="list"></div>
+<header>
+  <div class="header-inner">
+    <h1>🌾 Ani Market Admin</h1>
+    <p>Review and manage farmer listings</p>
+  </div>
+</header>
+
+<main>
+  <form id="login">
+    <label for="key">Admin password</label>
+    <input id="key" type="password" placeholder="Enter admin password" autocomplete="current-password" required>
+    <button class="primary" type="submit">Show listings</button>
+  </form>
+
+  <p id="status" role="status"></p>
+  <div id="list"></div>
+</main>
+
 <script>
 const $ = id => document.getElementById(id);
+
 async function send(action, id) {
   $("status").textContent = "Working…";
-  const r = await fetch("/api/admin", {method: "POST", body: JSON.stringify({key: $("key").value, action, id})}).catch(() => null);
-  if (!r || !r.ok) { $("status").textContent = !r ? "No internet connection." : r.status === 401 ? "Wrong password." : r.status === 503 ? "No password is set yet. In Cloudflare, add a Secret named ADMIN_KEY to this app." : "Something went wrong (" + r.status + ")."; return; }
+  const r = await fetch("/api/admin", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ key: $("key").value, action, id })
+  }).catch(() => null);
+
+  if (!r || !r.ok) {
+    $("status").textContent = !r
+      ? "No internet connection."
+      : r.status === 401
+        ? "Wrong password."
+        : r.status === 503
+          ? "No password is set yet. In Cloudflare, add a Secret named ADMIN_KEY to this app."
+          : "Something went wrong (" + r.status + ").";
+    return;
+  }
+
   const rows = await r.json();
-  $("status").textContent = rows.filter(x => !x.approved).length + " waiting, " + rows.length + " in total";
+  const waiting = rows.filter(x => !x.approved).length;
+  $("status").textContent = waiting + " waiting · " + rows.length + " total";
+
+  if (rows.length === 0) {
+    $("list").innerHTML = `<div class="empty">No listings yet.</div>`;
+    return;
+  }
+
   $("list").replaceChildren(...rows.map(x => {
     const card = document.createElement("article");
-    card.textContent = [(x.approved ? "✅ LIVE: " : "⏳ WAITING: ") + x.product, x.price, x.quantity, x.farmer, x.address, x.phone, x.email, x.details, ""].filter(v => v != null).join("\n");
-    for (const [label, act] of [x.approved ? ["Hide", "hide"] : ["Approve", "approve"], ["Delete", "delete"]]) {
-      const b = document.createElement("button");
-      b.textContent = label;
-      b.onclick = () => { if (act !== "delete" || confirm("Delete this listing for good?")) send(act, x.id); };
-      card.append(b);
+    card.className = x.approved ? "live" : "pending";
+
+    const badge = document.createElement("span");
+    badge.className = "badge " + (x.approved ? "badge-live" : "badge-waiting");
+    badge.textContent = x.approved ? "Live" : "Waiting review";
+    card.append(badge);
+
+    const product = document.createElement("div");
+    product.className = "product";
+    product.textContent = x.product || "(no product)";
+    card.append(product);
+
+    if (x.price) {
+      const price = document.createElement("div");
+      price.className = "price";
+      price.textContent = x.price;
+      card.append(price);
     }
+
+    const lines = [
+      x.quantity && "📦 " + x.quantity,
+      x.farmer && "👩‍🌾 " + x.farmer,
+      x.address && "📍 " + x.address,
+      x.phone && "📞 " + x.phone,
+      x.email && "✉️ " + x.email
+    ].filter(Boolean);
+
+    lines.forEach(line => {
+      const p = document.createElement("div");
+      p.className = "meta";
+      p.textContent = line;
+      card.append(p);
+    });
+
+    if (x.details) {
+      const d = document.createElement("div");
+      d.className = "details";
+      d.textContent = x.details;
+      card.append(d);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const primaryAction = x.approved
+      ? ["Hide from buyers", "hide"]
+      : ["Approve & publish", "approve"];
+
+    const [label, act] = primaryAction;
+    const btn = document.createElement("button");
+    btn.className = "primary";
+    btn.textContent = label;
+    btn.onclick = () => send(act, x.id);
+    actions.append(btn);
+
+    const del = document.createElement("button");
+    del.className = "danger";
+    del.textContent = "Delete";
+    del.onclick = () => {
+      if (confirm("Delete this listing permanently?")) send("delete", x.id);
+    };
+    actions.append(del);
+
+    card.append(actions);
     return card;
   }));
 }
-$("login").onsubmit = e => { e.preventDefault(); send(); };
+
+$("login").onsubmit = e => {
+  e.preventDefault();
+  send();
+};
 </script>
 </body>
 </html>
