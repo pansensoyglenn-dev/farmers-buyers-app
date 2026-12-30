@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ani Market — Buy direct from local farmers</title>
-<meta name="description" content="Ani Market connects buyers directly with local farmers. Fresh produce, fair prices, no middlemen.">
+<meta name="description" content="Ani Market connects consumers directly with local farmers. Fresh produce, fair prices, no middlemen.">
 <meta name="theme-color" content="#1a4d2e">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -34,7 +34,6 @@
     min-height: 100vh;
   }
 
-  /* Header */
   header {
     background: linear-gradient(145deg, var(--green-800), var(--green-900));
     color: #fff;
@@ -59,14 +58,12 @@
     opacity: .88;
   }
 
-  /* Main */
   main {
     max-width: 720px;
     margin: 0 auto;
     padding: 1.25rem 1rem 3rem;
   }
 
-  /* Tabs */
   .tabs {
     display: flex;
     gap: .5rem;
@@ -94,7 +91,6 @@
     box-shadow: var(--shadow);
   }
 
-  /* Buttons */
   button, .btn {
     font: inherit;
     font-weight: 600;
@@ -121,7 +117,6 @@
   .primary:hover { background: var(--green-800); border-color: var(--green-800); }
   button:disabled { opacity: .55; cursor: not-allowed; }
 
-  /* Forms */
   input, textarea, select {
     font: inherit;
     width: 100%;
@@ -159,7 +154,6 @@
     margin-top: .15rem;
   }
 
-  /* Cards & sections */
   details {
     background: #fff;
     border-radius: var(--radius);
@@ -209,7 +203,6 @@
     margin-top: .85rem;
   }
 
-  /* Filters */
   .filters {
     display: flex;
     flex-direction: column;
@@ -220,7 +213,6 @@
     background: #fff;
   }
 
-  /* Status */
   #status, #formStatus, #meStatus, #gpsText {
     margin: .75rem 0;
     font-weight: 600;
@@ -235,7 +227,6 @@
     border: 1px dashed #c5d0c7;
   }
 
-  /* How it works */
   .how {
     background: #fff;
     border-radius: 14px;
@@ -273,7 +264,33 @@
     font-size: .8rem;
   }
 
-  /* Dialog */
+  .qty-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .6rem;
+  }
+  .total-box {
+    margin-top: .75rem;
+    padding: .75rem .9rem;
+    background: var(--green-100);
+    border: 1px solid #c5d9cc;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    color: var(--green-900);
+  }
+  .total-box span:last-child {
+    color: var(--amber);
+    font-size: 1.15rem;
+  }
+  .total-note {
+    font-size: .8rem;
+    color: var(--muted);
+    margin-top: .25rem;
+  }
+
   dialog {
     border: 0;
     border-radius: 16px;
@@ -287,7 +304,6 @@
   .dialog-body { padding: 1.35rem 1.25rem; }
   dialog h2 { font-size: 1.2rem; margin-bottom: .25rem; }
 
-  /* Footer */
   footer {
     font-size: .82rem;
     color: var(--muted);
@@ -300,33 +316,22 @@
   footer a { color: var(--green-700); }
 
   [hidden] { display: none !important; }
-
-  /* Subtle section titles */
-  .section-title {
-    font-size: .8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .04em;
-    color: var(--muted);
-    margin: 1.1rem 0 .5rem;
-  }
 </style>
 </head>
 <body>
 <header>
   <div class="header-inner">
     <h1>🌾 Ani Market</h1>
-    <p>Buy direct from local farmers · Fair prices · No middlemen</p>
+    <p>Consumers buy direct from local farmers · Fair prices · No middlemen</p>
   </div>
 </header>
 
 <main>
   <nav class="tabs" role="tablist">
-    <button id="tabFind" role="tab" aria-pressed="true" aria-selected="true">🛒 Buy</button>
-    <button id="tabSell" role="tab" aria-pressed="false" aria-selected="false">👩‍🌾 Sell</button>
+    <button id="tabFind" role="tab" aria-pressed="true" aria-selected="true">🛒 Consumers</button>
+    <button id="tabSell" role="tab" aria-pressed="false" aria-selected="false">👩‍🌾 Farmers</button>
   </nav>
 
-  <!-- BUYERS -->
   <section id="find" role="tabpanel">
     <details id="me">
       <summary>📍 My delivery details</summary>
@@ -360,19 +365,18 @@
     <div class="how">
       <h3>How Ani Market works</h3>
       <div class="steps">
-        <div class="step"><span class="step-num">1</span><span>Browse fresh listings from local farmers</span></div>
-        <div class="step"><span class="step-num">2</span><span>Tap Order and write a clear request (quantity + delivery method)</span></div>
+        <div class="step"><span class="step-num">1</span><span>Consumers browse fresh listings directly from local farmers</span></div>
+        <div class="step"><span class="step-num">2</span><span>Tap Order, enter your quantity to see the total amount, and pick a delivery method</span></div>
         <div class="step"><span class="step-num">3</span><span>Send the message via text or email — nothing is ordered until the farmer confirms</span></div>
         <div class="step"><span class="step-num">4</span><span>Deal directly. Inspect goods before paying.</span></div>
       </div>
     </div>
   </section>
 
-  <!-- FARMERS -->
   <section id="sell" hidden role="tabpanel">
     <form id="form">
       <h2 style="font-size:1.25rem;margin-bottom:.35rem">List your products</h2>
-      <p style="color:var(--muted);margin-bottom:1rem;font-size:.95rem">Reach buyers in your area. Listings are reviewed before they appear publicly.</p>
+      <p style="color:var(--muted);margin-bottom:1rem;font-size:.95rem">Reach consumers in your area. Listings are reviewed before they appear publicly.</p>
 
       <input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
 
@@ -383,13 +387,13 @@
         <input id="product" minlength="2" maxlength="80" placeholder="e.g. Organic red onion">
       </div>
 
-      <label for="price">Price *</label>
+      <label for="price">Price per unit *</label>
       <input id="price" required maxlength="40" placeholder="₱50 per kilo / ₱120 per tray">
 
       <label for="quantity">Available quantity *</label>
       <input id="quantity" required maxlength="40" placeholder="100 kilos / 20 trays">
 
-      <label for="farmer">Your name or farm name *</label>
+      <label for="farmer">Farmer or farm name *</label>
       <input id="farmer" required minlength="2" maxlength="80" placeholder="Juan’s Farm / Maria Santos">
 
       <label for="address">Address *</label>
@@ -402,11 +406,11 @@
       <input id="email" type="email" maxlength="120" placeholder="you@email.com">
 
       <label for="details">Details (optional)</label>
-      <textarea id="details" rows="3" maxlength="300" placeholder="Harvest date, variety, organic, notes for buyers…"></textarea>
+      <textarea id="details" rows="3" maxlength="300" placeholder="Harvest date, variety, organic, notes for consumers…"></textarea>
 
       <label class="check">
         <input id="consent" type="checkbox" required>
-        <span>I agree that my name, address, phone number and email will be shown publicly so buyers can contact me.</span>
+        <span>I agree that my name, address, phone number and email will be shown publicly so consumers can contact me.</span>
       </label>
 
       <p style="margin-top:1.25rem">
@@ -417,15 +421,29 @@
   </section>
 </main>
 
-<!-- Order dialog -->
 <dialog id="order" aria-labelledby="oTitle">
   <div class="dialog-body">
     <form id="orderForm">
       <h2 id="oTitle"></h2>
-      <p style="color:var(--muted);font-size:.9rem;margin-bottom:.5rem">Nothing is ordered until the farmer replies yes.</p>
+      <p id="oPrice" style="color:var(--amber);font-weight:700;font-size:.95rem;margin-bottom:.25rem"></p>
+      <p style="color:var(--muted);font-size:.88rem;margin-bottom:.5rem">Nothing is ordered until the farmer replies yes.</p>
 
-      <label for="qty">How much do you want? *</label>
-      <input id="qty" required maxlength="40" placeholder="10 kilos / 2 trays">
+      <div class="qty-row">
+        <div>
+          <label for="qty">Quantity *</label>
+          <input id="qty" type="number" min="0.1" step="any" required value="1" placeholder="e.g. 5">
+        </div>
+        <div>
+          <label for="unit">Unit *</label>
+          <input id="unit" required maxlength="24" placeholder="kilo / tray / sack">
+        </div>
+      </div>
+
+      <div class="total-box" aria-live="polite">
+        <span>Estimated total</span>
+        <span id="totalAmount">₱0.00</span>
+      </div>
+      <p id="totalNote" class="total-note"></p>
 
       <label for="ship">Delivery method *</label>
       <select id="ship" required>
@@ -455,14 +473,14 @@
 
     <div id="ready" hidden>
       <p style="margin-bottom:.6rem;font-weight:600">Send this message to the farmer:</p>
-      <textarea id="msg" rows="8" aria-label="Message to the farmer" style="font-size:.92rem"></textarea>
+      <textarea id="msg" rows="9" aria-label="Message to the farmer" style="font-size:.92rem"></textarea>
       <div class="actions" id="sendRow" style="margin-top:.85rem"></div>
     </div>
   </div>
 </dialog>
 
 <footer>
-  Deal directly with the farmer. Always check the goods before paying.<br>
+  Consumers deal directly with farmers. Always check the goods before paying.<br>
   Listings are reviewed before they appear, but Ani Market does not guarantee any sale or quality.<br><br>
   To change or remove your listing, email
   <a href="mailto:pansensoyglenn150@gmail.com">pansensoyglenn150@gmail.com</a>.<br>
@@ -474,7 +492,6 @@ const $ = id => document.getElementById(id);
 const API = "/api/listings";
 let items = [];
 
-// Product catalog — edit freely
 const PRODUCTS = {
   "Grains": ["Rice (palay)", "Milled rice", "Glutinous rice", "Corn", "Sorghum"],
   "Beans and nuts": ["Mung beans (monggo)", "String beans", "Winged beans (sigarilyas)", "Hyacinth beans (bataw)", "Lima beans (patani)", "Peanuts", "Soybeans"],
@@ -488,10 +505,28 @@ const PRODUCTS = {
 };
 const KNOWN = Object.values(PRODUCTS).flat();
 
+function parsePrice(text) {
+  if (!text) return { amount: null, unit: "" };
+  const cleaned = String(text).replace(/,/g, "");
+  const match = cleaned.match(/(\d+(?:\.\d+)?)/);
+  const amount = match ? parseFloat(match[1]) : null;
+  let unit = "";
+  const unitMatch = cleaned.match(/(?:per|\/)\s*([a-zA-Z]+)/i);
+  if (unitMatch) unit = unitMatch[1].toLowerCase();
+  return { amount, unit };
+}
+
+function formatPeso(num) {
+  return "₱" + Number(num).toLocaleString("en-PH", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
 function fill(select, first, extra) {
   const chosen = select.value;
   select.replaceChildren(new Option(first, ""));
-  const groups = {...PRODUCTS};
+  const groups = { ...PRODUCTS };
   if (extra.length) groups["Also listed"] = extra;
   for (const [label, names] of Object.entries(groups)) {
     const g = document.createElement("optgroup");
@@ -508,6 +543,7 @@ function el(tag, text, cls) {
   if (cls) e.className = cls;
   return e;
 }
+
 function link(label, href) {
   const a = el("a", label, "btn");
   a.href = href;
@@ -560,15 +596,37 @@ function render() {
 }
 
 let current;
+let currentPrice = { amount: null, unit: "" };
+
+function updateTotal() {
+  const qty = parseFloat($("qty").value);
+  if (currentPrice.amount !== null && Number.isFinite(qty) && qty > 0) {
+    const total = currentPrice.amount * qty;
+    $("totalAmount").textContent = formatPeso(total);
+    $("totalNote").textContent = `${qty} × ${formatPeso(currentPrice.amount)} = ${formatPeso(total)} (excludes shipping fee, if any).`;
+  } else if (currentPrice.amount === null) {
+    $("totalAmount").textContent = "Confirm with farmer";
+    $("totalNote").textContent = "Unit price could not be read automatically. Ask the farmer to confirm the total.";
+  } else {
+    $("totalAmount").textContent = "₱0.00";
+    $("totalNote").textContent = "";
+  }
+}
+
 function openOrder(item) {
   current = item;
+  currentPrice = parsePrice(item.price);
   $("orderForm").reset();
+  $("qty").value = "1";
+  $("unit").value = currentPrice.unit || "kilo";
   $("buyer").value = profile.name || "";
   $("buyerPhone").value = profile.phone || "";
   $("dest").value = [profile.address, profile.mark].filter(Boolean).join(", ");
   $("orderForm").hidden = false;
   $("ready").hidden = true;
   $("oTitle").textContent = "Order " + item.product;
+  $("oPrice").textContent = item.price ? "Price: " + item.price : "";
+  updateTotal();
   $("order").showModal();
 }
 
@@ -592,6 +650,8 @@ function sendLinks() {
   $("sendRow").replaceChildren(...links, copy, done);
 }
 
+$("qty").oninput = updateTotal;
+
 $("orderForm").onsubmit = ev => {
   ev.preventDefault();
   const how = $("ship").value;
@@ -600,11 +660,18 @@ $("orderForm").onsubmit = ev => {
   $("dest").setCustomValidity(!pickup && !dest ? "Please add your delivery address." : "");
   if (!$("dest").reportValidity()) return;
 
+  const qty = parseFloat($("qty").value);
+  const unit = $("unit").value.trim();
+  const totalLine = currentPrice.amount !== null && Number.isFinite(qty) && qty > 0
+    ? "Estimated total: " + formatPeso(currentPrice.amount * qty) + (pickup ? "" : " (+ shipping fee if any)")
+    : "Total amount: Please confirm the final total";
+
   $("msg").value = [
     "Hello " + current.farmer + ",",
     "",
     "I saw your " + current.product + " on Ani Market.",
-    "I want to buy: " + $("qty").value.trim(),
+    "Quantity: " + qty + " " + unit,
+    totalLine,
     pickup
       ? "I will pick it up. When and where can I get it?"
       : "Can you ship it by " + how + "? Please reply YES or NO with the final price and shipping fee.",
@@ -623,7 +690,6 @@ $("msg").oninput = sendLinks;
 $("dest").oninput = $("ship").onchange = () => $("dest").setCustomValidity("");
 $("close").onclick = () => $("order").close();
 
-// Buyer profile (local only)
 let profile = {};
 try { profile = JSON.parse(localStorage.getItem("ani-buyer")) || {}; } catch (e) {}
 const ME = { name: "meName", phone: "mePhone", address: "meAddress", mark: "meMark" };
